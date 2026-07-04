@@ -8,7 +8,7 @@
   "homepage": "https://github.com/alirezarezvani/claude-skills",
   "repository": "https://github.com/alirezarezvani/claude-skills",
   "metadata": {
-    "description": "354 production-ready skills across 18 domains (engineering, engineering-core, marketing, product, c-level, compliance-os, project management, RA/QM, business growth, finance, productivity, marketing top-level, research, research-ops, business-operations, commercial, markdown-html, loop-library, plus standards). 593 Python tools, 722 reference guides, 96 agents (cs-* + personas), 102 slash commands across 82 marketplace plugins. v2.10.3 completes the markdown-html domain with md-slides \u2014 slide-deck converter (arrow-key / Space / PgDn / Home/End / P keyboard navigation + presenter mode with split-view clock + speaker notes + next-slide preview + URL-hash deep linking like #3 for direct slide jumps + @media print page-per-slide for browser-native PDF export). Reuses md-document's markdown parser; vanilla JS only (no framework runtime); Prism.js opt-in via --syntax. Joins md-review (v2.10.2 code-review converter), md-document (v2.10.1 long-form converter), and the v2.10.0 foundation (orchestrator + design-system). Compatible with Claude Code, Codex CLI, Gemini CLI, Cursor, OpenClaw, Hermes Agent, Mistral Vibe, and 5 more coding agents.",
+    "description": "355 production-ready skills across 18 domains (engineering, engineering-core, marketing, product, c-level, compliance-os, project management, RA/QM, business growth, finance, productivity, marketing top-level, research, research-ops, business-operations, commercial, markdown-html, loop-library, plus standards). 597 Python tools, 726 reference guides, 97 agents (cs-* + personas), 104 slash commands across 83 marketplace plugins. v2.10.3 completes the markdown-html domain with md-slides \u2014 slide-deck converter (arrow-key / Space / PgDn / Home/End / P keyboard navigation + presenter mode with split-view clock + speaker notes + next-slide preview + URL-hash deep linking like #3 for direct slide jumps + @media print page-per-slide for browser-native PDF export). Reuses md-document's markdown parser; vanilla JS only (no framework runtime); Prism.js opt-in via --syntax. Joins md-review (v2.10.2 code-review converter), md-document (v2.10.1 long-form converter), and the v2.10.0 foundation (orchestrator + design-system). Compatible with Claude Code, Codex CLI, Gemini CLI, Cursor, OpenClaw, Hermes Agent, Mistral Vibe, and 5 more coding agents.",
     "version": "2.10.3"
   },
   "plugins": [
@@ -1749,6 +1749,25 @@
         "collab-proof"
       ],
       "category": "engineering"
+    },
+    {
+      "name": "robinhood-trading-agent",
+      "source": "./finance/robinhood-trading-agent",
+      "description": "MCP trading agent for Robinhood with hard human-in-the-loop safety: dependency-free MCP stdio server (paper backend default; official Crypto API + unofficial robin_stocks equities opt-in) where every order needs a previewed HMAC confirm-token plus human approval, live trading is double-gated behind ROBINHOOD_MCP_LIVE=1, and a persisted kill switch halts everything. Plus 3 stdlib risk tools: pre-trade guardrail checker (GO/HUMAN-REVIEW/BLOCK, FINRA PDT-aware), risk-based position sizer (fixed-fractional + half-Kelly + concentration cap), portfolio concentration analyzer (HHI, effective positions, sector weights). Structure, never investment advice.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Alireza Rezvani"
+      },
+      "keywords": [
+        "robinhood",
+        "mcp-server",
+        "trading",
+        "risk-management",
+        "position-sizing",
+        "human-in-the-loop",
+        "finance"
+      ],
+      "category": "finance"
     }
   ]
 }

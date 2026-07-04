@@ -1,0 +1,11 @@
+{
+  "_comment": "Input shape for portfolio_risk_analyzer.py --positions. 'mark' is the current price, 'avg_cost' the cost basis. 'sector' is optional but enables sector-concentration analysis. This mirrors what the MCP server's get_positions returns from the paper backend.",
+  "cash": 1800.0,
+  "positions": [
+    {"symbol": "NVDA", "quantity": 30, "mark": 172.0, "avg_cost": 118.0, "sector": "tech"},
+    {"symbol": "AAPL", "quantity": 12, "mark": 205.0, "avg_cost": 176.0, "sector": "tech"},
+    {"symbol": "TSLA", "quantity": 6, "mark": 248.0, "avg_cost": 291.0, "sector": "auto"},
+    {"symbol": "JPM", "quantity": 4, "mark": 262.0, "avg_cost": 231.0, "sector": "financials"},
+    {"symbol": "BTC-USD", "quantity": 0.05, "mark": 96000.0, "avg_cost": 61000.0, "sector": "crypto"}
+  ]
+}
