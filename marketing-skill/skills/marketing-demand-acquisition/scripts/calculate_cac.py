@@ -7,6 +7,7 @@ Supports multiple time periods and channel breakdowns.
 """
 
 import argparse
+import json
 import sys
 from typing import Dict, List
 
@@ -73,23 +74,80 @@ def print_results(results: Dict):
             print(f"  CAC: ${data['cac']:,.2f}")
             print()
 
+# Example data used in demo mode (no --file given)
+EXAMPLE_DATA = [
+    {'channel': 'LinkedIn Ads', 'spend': 15000, 'customers': 10},
+    {'channel': 'Google Search', 'spend': 12000, 'customers': 20},
+    {'channel': 'SEO/Organic', 'spend': 5000, 'customers': 15},
+    {'channel': 'Partnerships', 'spend': 3000, 'customers': 5},
+]
+
+def load_channel_data(path: str) -> List[Dict]:
+    """
+    Load channel data from a JSON file (or stdin when path is '-').
+
+    Expected shape: a list of objects with 'channel' (str), 'spend' (number),
+    and 'customers' (number) keys.
+    """
+    try:
+        if path == '-':
+            raw = json.load(sys.stdin)
+        else:
+            with open(path, encoding='utf-8') as f:
+                raw = json.load(f)
+    except (OSError, json.JSONDecodeError) as e:
+        sys.exit(f"Error reading channel data from {path}: {e}")
+
+    if not isinstance(raw, list) or not raw:
+        sys.exit("Error: channel data must be a non-empty JSON array of objects")
+
+    for i, entry in enumerate(raw):
+        if not isinstance(entry, dict):
+            sys.exit(f"Error: entry {i} is not an object: {entry!r}")
+        missing = [k for k in ('channel', 'spend', 'customers') if k not in entry]
+        if missing:
+            sys.exit(f"Error: entry {i} is missing key(s): {', '.join(missing)}")
+        if not isinstance(entry['spend'], (int, float)) or entry['spend'] < 0:
+            sys.exit(f"Error: entry {i} has invalid 'spend': {entry['spend']!r}")
+        if not isinstance(entry['customers'], (int, float)) or entry['customers'] < 0:
+            sys.exit(f"Error: entry {i} has invalid 'customers': {entry['customers']!r}")
+
+    return raw
+
 def main():
-    # TODO: accept channel data via --file <json> or stdin so the tool can be
-    # automated without hand-editing this list (known limitation).
-    # Example data - replace with your actual numbers
-    example_data = [
-        {'channel': 'LinkedIn Ads', 'spend': 15000, 'customers': 10},
-        {'channel': 'Google Search', 'spend': 12000, 'customers': 20},
-        {'channel': 'SEO/Organic', 'spend': 5000, 'customers': 15},
-        {'channel': 'Partnerships', 'spend': 3000, 'customers': 5},
-    ]
-    
-    print("Marketing CAC Calculator")
-    print("Edit the script to input your actual channel data\n")
-    
-    results = calculate_channel_cac(example_data)
+    parser = argparse.ArgumentParser(
+        description="Calculate blended and channel-specific CAC.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog='Channel data JSON shape:\n'
+               '  [{"channel": "LinkedIn Ads", "spend": 15000, "customers": 10}, ...]\n\n'
+               'Examples:\n'
+               '  calculate_cac.py                       # demo mode with example data\n'
+               '  calculate_cac.py --file channels.json  # read channel data from a file\n'
+               '  cat channels.json | calculate_cac.py --file -   # read from stdin\n'
+               '  calculate_cac.py --file channels.json --json    # machine-readable output')
+    parser.add_argument('--file', metavar='PATH',
+                        help="JSON file with channel data, or '-' for stdin. "
+                             "Omit to run demo mode with example data.")
+    parser.add_argument('--json', action='store_true',
+                        help='Output results as JSON instead of formatted text')
+    args = parser.parse_args()
+
+    if args.file:
+        channel_data = load_channel_data(args.file)
+    else:
+        channel_data = EXAMPLE_DATA
+        if not args.json:
+            print("Marketing CAC Calculator")
+            print("Demo mode: using example data (pass --file <json> for your own)\n")
+
+    results = calculate_channel_cac(channel_data)
+
+    if args.json:
+        print(json.dumps(results, indent=2))
+        return
+
     print_results(results)
-    
+
     # CAC benchmarks
     print("\n" + "="*60)
     print("B2B SAAS BENCHMARKS (Series A)")
@@ -101,12 +159,4 @@ def main():
     print("Blended Target: <$300")
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(
-        description="Calculate blended and channel-specific CAC.",
-        formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="Current limitation: channel data is the `example_data` list in "
-               "main() — edit it with your spend/customer numbers, then run with "
-               "no args. CLI input (--file <json> / stdin) is a planned "
-               "enhancement; until then this tool is not scriptable.")
-    parser.parse_args()
     main()
