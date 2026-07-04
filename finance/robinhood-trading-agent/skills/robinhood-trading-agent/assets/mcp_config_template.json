@@ -1,0 +1,44 @@
+{
+  "_comment": "Template for registering the Robinhood trading MCP server. Copy the relevant block into your project's .mcp.json (or Claude Desktop config). Replace <ABS_PATH> with the absolute path to robinhood_mcp_server.py. NEVER put credentials in this file — live backends read them from the server process environment.",
+
+  "_paper_default": {
+    "mcpServers": {
+      "robinhood": {
+        "command": "python3",
+        "args": [
+          "<ABS_PATH>/robinhood_mcp_server.py",
+          "--backend", "paper",
+          "--state-dir", "~/.robinhood-mcp"
+        ]
+      }
+    }
+  },
+
+  "_live_crypto_official_api": {
+    "_requires": "pip install pynacl; env ROBINHOOD_API_KEY + ROBINHOOD_PRIVATE_KEY_B64; and ROBINHOOD_MCP_LIVE=1 to allow placement",
+    "mcpServers": {
+      "robinhood": {
+        "command": "python3",
+        "args": [
+          "<ABS_PATH>/robinhood_mcp_server.py",
+          "--backend", "robinhood-crypto",
+          "--guardrails", "<ABS_PATH>/guardrails.json"
+        ]
+      }
+    }
+  },
+
+  "_equities_unofficial": {
+    "_requires": "pip install robin_stocks; env ROBINHOOD_USERNAME + ROBINHOOD_PASSWORD; ROBINHOOD_MCP_LIVE=1 for placement. Read references/robinhood_api_landscape.md section 2 (terms-of-service risk) first.",
+    "mcpServers": {
+      "robinhood": {
+        "command": "python3",
+        "args": [
+          "<ABS_PATH>/robinhood_mcp_server.py",
+          "--backend", "robin-stocks",
+          "--guardrails", "<ABS_PATH>/guardrails.json"
+        ]
+      }
+    }
+  }
+}

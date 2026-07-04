@@ -1,0 +1,20 @@
+{
+  "name": "robinhood-trading-agent",
+  "description": "MCP trading agent for Robinhood with a hard human-in-the-loop safety architecture. Dependency-free MCP stdio server (paper-trading backend by default; official Robinhood Crypto API and unofficial robin_stocks equities backends opt-in) exposing account, quote, and order tools where every order requires a previewed confirm-token plus human approval, live trading is double-gated behind ROBINHOOD_MCP_LIVE=1, and a persisted kill switch halts everything. Plus three stdlib risk tools: pre-trade guardrail checker (GO/HUMAN-REVIEW/BLOCK with FINRA PDT awareness), risk-based position sizer (fixed-fractional + half-Kelly + concentration cap, smallest wins), and portfolio concentration analyzer (HHI, effective positions, sector weights). Structure, never investment advice.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Alireza Rezvani",
+    "url": "https://alirezarezvani.com"
+  },
+  "homepage": "https://github.com/alirezarezvani/claude-skills/tree/main/finance/robinhood-trading-agent",
+  "repository": "https://github.com/alirezarezvani/claude-skills",
+  "license": "MIT",
+  "skills": [
+    "./skills/robinhood-trading-agent"
+  ],
+  "source": {
+    "spec": "MCP server skill designed in-conversation",
+    "build_pattern": "Pure-stdlib MCP stdio server (JSON-RPC 2.0) + deterministic risk tools; live backends lazy-import pynacl / robin_stocks",
+    "distinct_from": "finance/financial-analyst (corporate statements/DCF), finance/saas-metrics-coach (SaaS KPIs), project-management bundled Atlassian MCP (remote SSE config — this plugin ships its own local server implementation)"
+  }
+}

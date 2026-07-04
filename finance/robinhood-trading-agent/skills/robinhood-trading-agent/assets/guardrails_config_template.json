@@ -1,0 +1,24 @@
+{
+  "_comment": "Guardrails for robinhood_mcp_server.py (--guardrails path) and trade_guardrail_checker.py (--config path). Every value here can only RESTRICT trading — there is no setting that disables human confirmation or the live env gate. Delete the _comment keys before use if you prefer strict JSON hygiene; the loader tolerates them.",
+
+  "max_order_pct_of_equity": 5.0,
+  "_max_order_pct_of_equity": "Single order notional cap as % of account equity. Default 5%.",
+
+  "max_position_pct_of_equity": 15.0,
+  "_max_position_pct_of_equity": "Post-trade position value cap as % of equity. Default 15% (common concentration-review band).",
+
+  "max_daily_orders": 10,
+  "_max_daily_orders": "Circuit breaker against agent loops and overtrading. Default 10/day.",
+
+  "symbol_allowlist": [],
+  "_symbol_allowlist": "If non-empty, ONLY these symbols may trade, e.g. [\"AAPL\", \"VTI\", \"BTC-USD\"].",
+
+  "symbol_blocklist": [],
+  "_symbol_blocklist": "Symbols that may never trade regardless of allowlist.",
+
+  "require_limit_orders": true,
+  "_require_limit_orders": "Market orders route to HUMAN-REVIEW instead of GO.",
+
+  "pdt_equity_threshold": 25000.0,
+  "_pdt_equity_threshold": "FINRA Rule 4210 pattern-day-trader equity minimum. Do not lower this — it is a regulatory constant, not a preference."
+}
